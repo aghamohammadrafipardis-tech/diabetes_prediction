@@ -1,0 +1,65 @@
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual Environment
+venv/
+env/
+.venv/
+ENV/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build
+build/
+dist/
+*.egg-info/
+
+# Temporary Files
+*.log
+*.tmp
+*.bak
+.cache/
+temp/
+tmp/
+
+# Machine Learning Artifacts
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.keras
+*.pth
+*.pt
+*.onnx
+
+# Processed Data
+data/processed/
+data/interim/
+
+# Experiment Tracking
+mlruns/
+wandb/
+lightning_logs/
