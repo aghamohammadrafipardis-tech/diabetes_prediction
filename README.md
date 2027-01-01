@@ -1,17 +1,10 @@
-
 # 🩺 Diabetes Prediction | Machine Learning Classification
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
   <img src="https://img.shields.io/badge/Machine%20Learning-Classification-orange?style=for-the-badge"/>
   <img src="https://img.shields.io/badge/Scikit--Learn-ML-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white"/>
   <img src="https://img.shields.io/badge/Healthcare-AI-red?style=for-the-badge"/>
-</p>
-
-<p align="center">
-  <b>An End-to-End Machine Learning Project for Diabetes Prediction</b>
-  <br/>
-  Data Analysis • Feature Engineering • SMOTENC • Model Selection • Hyperparameter Optimization
 </p>
 
 ---
@@ -22,7 +15,7 @@
 
 The project implements a complete ML workflow, including Exploratory Data Analysis (EDA), data preprocessing, class imbalance handling, model training, cross-validation, hyperparameter tuning, and final model evaluation.
 
-Five machine learning classification algorithms are investigated and compared to identify the best-performing model.
+Five classification algorithms are compared, and the one with the best cross-validation F1 is tuned.
 
 The final selected model is a tuned **Decision Tree Classifier**.
 
@@ -35,7 +28,7 @@ The final selected model is a tuned **Decision Tree Classifier**.
 - Analyze and understand diabetes-related healthcare data.
 - Perform data cleaning and exploratory data analysis.
 - Identify patterns and relationships between medical features.
-- Handle imbalanced target classes using SMOTENC.
+- Test SMOTENC for handling class imbalance.
 - Build and compare multiple classification models.
 - Apply Stratified K-Fold Cross-Validation.
 - Optimize model hyperparameters using GridSearchCV.
@@ -48,7 +41,7 @@ The final selected model is a tuned **Decision Tree Classifier**.
 
 | Property | Description |
 |---|---|
-| Dataset | diabetes_prediction_dataset.csv |
+| Dataset | [Diabetes Prediction Dataset (Kaggle)](https://www.kaggle.com/datasets/iammustafatz/diabetes-prediction-dataset) |
 | Original Records | 100,000 |
 | Features | 8 |
 | Target Variable | diabetes |
@@ -109,7 +102,7 @@ The dataset contains an imbalanced target variable:
 - Categorical feature analysis
 - Box plots
 - Correlation heatmap
-- Feature relationships
+- Error analysis by group
 
 ### 03. Data Preprocessing
 - Train-Test Split (80/20)
@@ -133,7 +126,7 @@ The following classifiers were implemented:
 | K-Nearest Neighbors (KNN) | Distance-Based |
 | Gaussian Naive Bayes | Probabilistic |
 | Decision Tree | Tree-Based |
-| Linear SVM | Margin-Based |
+| RBF SVM (Nystroem approximation) | Kernel-Based |
 
 ### 06. Model Validation
 - Stratified 5-Fold Cross-Validation
@@ -148,7 +141,7 @@ The following classifiers were implemented:
 - GridSearchCV
 - Stratified Cross-Validation
 - F1-Score Optimization
-- SMOTENC Parameter Tuning
+- Comparison With and Without SMOTENC
 - Decision Tree Optimization
 
 ### 08. Model Interpretation
@@ -158,35 +151,43 @@ The following classifiers were implemented:
 
 ---
 
-## 🏆 Final Model Performance
+## 🏆 Results
 
-**Selected Model: Decision Tree Classifier**
+### Cross-Validation (default settings, with SMOTENC)
+
+| Model | F1 | Recall | ROC-AUC | PR-AUC |
+|---|---:|---:|---:|---:|
+| Decision Tree | 0.714 | 0.741 | 0.855 | 0.534 |
+| RBF SVM | 0.613 | 0.900 | 0.971 | 0.851 |
+| KNN | 0.603 | 0.824 | 0.928 | 0.623 |
+| Logistic Regression | 0.586 | 0.867 | 0.961 | 0.818 |
+| Naive Bayes | 0.288 | 0.987 | 0.904 | 0.407 |
+
+### Tuned Decision Tree (test set)
 
 | Evaluation Metric | Test Score |
 |---|---:|
-| Accuracy | 95.00% |
-| Precision | 70.05% |
-| Recall | 75.59% |
-| F1-Score | 72.72% |
-| ROC-AUC | 96.56% |
-| PR-AUC | 83.85% |
+| Accuracy | 97.16% |
+| Precision | 99.14% |
+| Recall | 68.34% |
+| F1-Score | 80.91% |
+| ROC-AUC | 97.14% |
+| PR-AUC | 85.17% |
 
 ### Confusion Matrix
 
 | | Predicted Negative | Predicted Positive |
 |---|---:|---:|
-| Actual Negative | 16,986 | 548 |
-| Actual Positive | 414 | 1,282 |
+| Actual Negative | 17,524 | 10 |
+| Actual Positive | 537 | 1,159 |
 
 ### Best Hyperparameters
 
 ```python
 {
-    "smote__sampling_strategy": 1.0,
-    "smote__k_neighbors": 3,
-    "model__max_depth": None,
+    "model__max_depth": 8,
     "model__min_samples_split": 10,
-    "model__class_weight": None
+    "smote": "passthrough"  # no oversampling
 }
 ```
 
@@ -194,33 +195,31 @@ The following classifiers were implemented:
 
 ## 📊 Feature Importance
 
-Permutation Importance identified the following features as the most influential in the final model:
-
 | Feature | Importance |
 |---|---:|
-| HbA1c_level | 0.278762 |
-| blood_glucose_level | 0.209610 |
-| age | 0.004006 |
-| bmi | 0.001835 |
-| hypertension | 0.001142 |
-| smoking_history | 0.000113 |
-| gender | 0.000000 |
-| heart_disease | -0.000567 |
+| HbA1c_level | 0.353 |
+| blood_glucose_level | 0.270 |
+| bmi | 0.003 |
+| heart_disease | 0.002 |
+| age | 0.001 |
+| gender | 0.000 |
+| hypertension | 0.000 |
+| smoking_history | 0.000 |
 
-**Key Observation:** HbA1c and blood glucose levels were the most influential predictive features in this experiment.
-
-These results indicate model-specific predictive importance, not causation or clinical significance.
+HbA1c and blood glucose drive almost all predictions. This is model-specific importance, not causation.
 
 ---
 
 ## 📁 Repository Structure
 
 ```text
-Diabetes-Prediction-Classification/
+diabetes_prediction/
 │
 ├── Diabetes_Prediction_Classification_Project.ipynb
 │
 ├── diabetes_prediction_dataset.csv
+│
+├── .gitignore
 │
 ├── README.md
 │
@@ -234,13 +233,13 @@ Diabetes-Prediction-Classification/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/aghamohammadrafipardis-tech/Diabetes-Prediction-Classification.git
+git clone https://github.com/aghamohammadrafipardis-tech/diabetes_prediction.git
 ```
 
 ### 2. Navigate to the Project Directory
 
 ```bash
-cd Diabetes-Prediction-Classification
+cd diabetes_prediction
 ```
 
 ### 3. Create a Virtual Environment
@@ -279,17 +278,7 @@ Run the notebook cells sequentially.
 
 ## 📦 Requirements
 
-```text
-numpy
-pandas
-matplotlib
-seaborn
-scikit-learn
-imbalanced-learn
-jupyter
-ipykernel
-joblib
-```
+Python 3.12+. Package versions are listed in [requirements.txt](requirements.txt).
 
 ---
 
@@ -298,7 +287,7 @@ joblib
 - Model deployment using Flask or FastAPI.
 - Interactive prediction dashboard using Streamlit.
 - Model serialization using Joblib.
-- Additional classification algorithms.
+- Ensemble models (Random Forest, Gradient Boosting).
 - Advanced feature engineering.
 - Model explainability using SHAP.
 - Model calibration and threshold optimization.
@@ -310,6 +299,10 @@ joblib
 ## ⚠️ Limitations & Responsible Use
 
 - The model is trained on a single dataset.
+- 25.5% of `bmi` values are exactly 27.32, probably imputed.
+- 35.8% of `smoking_history` is `No Info`.
+- The data source is not documented, and a [2026 BMC Medicine study](https://doi.org/10.1186/s12916-026-04981-y) suggests the dataset may be synthetic.
+- Recall is 68%, so about one third of diabetic cases are missed.
 - Performance may differ across populations.
 - The model has not undergone clinical validation.
 - Feature importance does not establish causality.
